@@ -1,28 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Procure filmes, veja notas e sinopses em português." />
+    <link rel="icon" type="image/jpeg" href="images.jpeg" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-image" href="images.jpeg"/>
-    <title>APP Filme</title>
+    <title>Procura de Filmes</title>
   </head>
   <body>
-    <header>
-      <!--<div class="botaoCarregar">
-        <button">
-          reload
-        </button>
-      </div>-->
-      <form id="form">
-        <input type="text" id="search" class="search" placeholder="Search">
-      </form>
-      
-    </header>
-    <body>
-      
+    <header class="cabecalho">
+      <a href="./" class="logo" id="logo" title="Voltar aos filmes populares">
+        <img src="images.jpeg" alt="" width="36" height="36" />
+        <span>Procura de Filmes</span>
+      </a>
 
-    <main id="main"></main>
+      <form id="form" class="busca" role="search">
+        <label for="search" class="sr-only">Pesquisar filme</label>
+        <input
+          type="search"
+          id="search"
+          class="search"
+          placeholder="Pesquisar filme…"
+          autocomplete="off"
+        />
+        <button type="submit" class="botao">Buscar</button>
+      </form>
+    </header>
+
+    <section class="barra">
+      <h1 id="titulo-secao">Filmes populares</h1>
+      <div class="filtros" id="filtros" role="group" aria-label="Categorias">
+        <button type="button" class="chip ativo" data-lista="popular">Populares</button>
+        <button type="button" class="chip" data-lista="top_rated">Mais bem avaliados</button>
+        <button type="button" class="chip" data-lista="now_playing">Em cartaz</button>
+        <button type="button" class="chip" data-lista="upcoming">Em breve</button>
+      </div>
+    </section>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <main id="main" class="grade"></main>
+
+    <div class="rodape-acoes">
+      <button type="button" id="carregar-mais" class="botao" hidden>Carregar mais</button>
+    </div>
+
+    <dialog id="detalhes" class="detalhes" aria-labelledby="detalhes-titulo">
+      <button type="button" class="fechar" id="fechar" aria-label="Fechar">×</button>
+      <div id="detalhes-conteudo"></div>
+    </dialog>
+
+    <footer class="rodape">
+      Dados fornecidos por
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>.
+    </footer>
 
     <script src="script.js"></script>
   </body>
